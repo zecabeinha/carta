@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Te amo Laura ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffdde1;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  .envelope {
+    width: 200px;
+    height: 150px;
+    background: #ff4d6d;
+    position: relative;
+    cursor: pointer;
+    border-radius: 10px;
+  }
+
+  .envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-bottom: 75px solid #ff758f;
+  }
+
+  .mensagem {
+    display: none;
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    position: absolute;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 50px;
+    color: red;
+    animation: subir 2s ease forwards;
+  }
+
+  @keyframes subir {
+    from {
+      transform: scale(0.5) translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: scale(1.5) translateY(-150px);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="abrirCarta()"></div>
+
+<div class="mensagem" id="msg">
+  <h2>💖 Eu te amo 💖</h2>
+  <p>
+    Desde que você entrou na minha vida,<br>
+    tudo ficou mais bonito.<br><br>
+    Você é meu motivo de sorrir todos os dias ❤️
+  </p>
+</div>
+
+<script>
+function abrirCarta() {
+  const envelope = document.querySelector(".envelope");
+
+  // cria coração
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  document.body.appendChild(heart);
+
+  // posição do coração
+  heart.style.left = envelope.offsetLeft + 75 + "px";
+  heart.style.top = envelope.offsetTop + "px";
+
+  // esconde envelope
+  envelope.style.display = "none";
+
+  // mostra carta depois da animação
+  setTimeout(() => {
+    document.getElementById("msg").style.display = "block";
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
+
